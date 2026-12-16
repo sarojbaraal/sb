@@ -286,3 +286,14 @@ p {
 .page-head h1 { color: #fff; font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 12px; }
 .page-head p { color: #C5CEE0; max-width: 62ch; margin: 0; font-size: 1.05rem; }
 .page-head .kicker { color: var(--blue-bright); font-size: 12.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; margin: 0 0 14px; }
+
+/* Light/dark toggle: soft cross-fade (see Nav.astro) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: ease;
+}
+:root.theme-fade,
+:root.theme-fade * {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease !important;
+}

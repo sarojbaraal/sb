@@ -97,7 +97,7 @@ All structured data lives in JSON files within `src/data/`:
 3. When `draft: false`, the note automatically populates `/notes`, `/notes/[slug]`, and `/rss.xml`.
 
 ### How to Update the CV PDF
-Nothing to upload. Edit `src/data/*.json` (profile, experience, education, cv) and push.
+Edit `src/data/*.json` (profile, experience, education, cv) and push. `.github/workflows/cv-pdfs.yml` regenerates the PDFs and commits them to `public/cv/`.
 GitHub Actions rebuilds all four PDFs (`dist/cv/`) on every deploy from the same data.
 Locally: `npm run build && bash scripts/build-cv.sh dist` (needs Chrome). `/cv.pdf` redirects to the Modern Resume PDF.
 

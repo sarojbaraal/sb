@@ -1,0 +1,41 @@
+name: Refresh committed CV PDFs
+
+# The custom domain is served by a host that only runs "astro build",
+# so the PDFs must exist in the repository (public/cv).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/**'
+      - 'src/components/cv/**'
+      - 'src/components/CareerSchedule.astro'
+      - 'src/lib/cv.ts'
+      - 'src/pages/cv-print/**'
+      - 'src/styles/global.css'
+      - 'public/images/saroj-cutout.webp'
+      - 'scripts/build-cv.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pdfs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: bash scripts/build-cv.sh dist
+      - name: Commit updated PDFs
+        run: |
+          mkdir -p public/cv
+          cp dist/cv/*.pdf public/cv/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/cv
+          git diff --cached --quiet || { git commit -m "Refresh CV PDFs" && git push; }

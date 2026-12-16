@@ -140,7 +140,14 @@ const isActive = (href: string) => (href === '/' ? currentPath === '/' : current
   sync();
   themeBtn?.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
+    const apply = () => { root.dataset.theme = next; sync(); };
+    // Cross-fade the whole page so the theme switch is visibly confirmed.
+    if (document.startViewTransition) document.startViewTransition(apply);
+    else {
+      root.classList.add('theme-fade');
+      apply();
+      window.setTimeout(() => root.classList.remove('theme-fade'), 500);
+    }
     try { localStorage.setItem('theme', next); } catch (e) {}
     sync();
   });
